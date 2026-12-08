@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Editores / sistema
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+
+# Dados da loja (clientes, banco, PDFs): nunca vão para o Git
+sistema/dados_loja/
+*.db-wal
+*.db-shm
+*.db-journal
