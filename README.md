@@ -10,12 +10,14 @@ AssistenciaTecnica/
 │   ├── main.py               # abre o programa: menu lateral, navegação e senha-mestra
 │   ├── banco.py              # tudo que lê e grava no banco (clientes, aparelhos, peças...)
 │   ├── pdfs.py               # PDF da OS (duas vias) e termo de garantia
-│   ├── componentes.py        # peças usadas em várias telas (telefone, links, sugestão de modelo)
+│   ├── componentes.py        # peças usadas em várias telas (avisos, telefone, links, sugestão de modelo)
+│   ├── whatsapp.py           # mensagens e links do WhatsApp
 │   ├── telas/                # uma tela do menu por arquivo
 │   │   ├── inicio.py
 │   │   ├── nota_entrada.py
 │   │   ├── clientes.py
-│   │   ├── aparelhos.py      # quadro, lista, janela do aparelho, orçamento e WhatsApp
+│   │   ├── aparelhos.py      # quadro por categoria e lista
+│   │   ├── janela_aparelho.py # janela do aparelho: detalhes, edição, orçamento, entrega
 │   │   ├── pecas.py
 │   │   ├── desempenho.py
 │   │   └── configuracoes.py
@@ -59,6 +61,9 @@ python -m pytest
 | Uma tela (botões, campos, layout)      | `telas/<nome da tela>.py`     |
 | Como os dados são salvos ou buscados   | `banco.py`                    |
 | O PDF da OS ou da garantia             | `pdfs.py`                     |
+| O texto das mensagens do WhatsApp      | `whatsapp.py`                 |
+| A janela que abre ao clicar no aparelho| `telas/janela_aparelho.py`    |
+| Um aviso verde/vermelho                | `avisar()` em `componentes.py`|
 | Cores e tema                           | `tema.py`                     |
 | O menu lateral                         | `main.py`                     |
 

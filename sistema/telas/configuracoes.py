@@ -189,17 +189,7 @@ def abrir(app):
                 atualizar_preview(logo_path_atual[0], pendente=caminho_origem)
 
             except Exception as erro:
-                page.overlay.append(
-                    ft.SnackBar(
-                        ft.Text(
-                            f"Erro ao abrir a imagem: {erro}"
-                        ),
-                        bgcolor="#E5484D",
-                        open=True,
-                    )
-                )
-
-                page.update()
+                avisar(page, f"Erro ao abrir a imagem: {erro}", erro=True)
 
 
 
@@ -237,17 +227,7 @@ def abrir(app):
 
             # Nome da loja é obrigatório.
             if not nome_loja:
-                page.overlay.append(
-                    ft.SnackBar(
-                        ft.Text(
-                            "Informe o nome da loja."
-                        ),
-                        bgcolor="#E5484D",
-                        open=True,
-                    )
-                )
-
-                page.update()
+                avisar(page, "Informe o nome da loja.", erro=True)
                 return
 
             # ------------------------------------------------------
@@ -259,10 +239,7 @@ def abrir(app):
                 try:
                     logo_para_salvar = salvar_logo(banco.PASTA_DADOS, logo_pendente[0])
                 except Exception as erro:
-                    page.overlay.append(ft.SnackBar(
-                        ft.Text(f"Erro ao salvar a logo: {erro}"), bgcolor="#E5484D", open=True,
-                    ))
-                    page.update()
+                    avisar(page, f"Erro ao salvar a logo: {erro}", erro=True)
                     return
 
             salvar_configuracoes(
@@ -324,17 +301,7 @@ def abrir(app):
             atualizar_preview(logo_path_atual[0])
             atualizar_identidade_loja()
 
-            page.overlay.append(
-                ft.SnackBar(
-                    ft.Text(
-                        "Configurações da loja salvas com sucesso!"
-                    ),
-                    bgcolor="#22A559",
-                    open=True,
-                )
-            )
-
-            page.update()
+            avisar(page, "Configurações da loja salvas com sucesso!")
 
         # ----------------------------------------------------------
         # REMOVER LOGO
@@ -362,15 +329,7 @@ def abrir(app):
 
             atualizar_identidade_loja()
 
-            page.overlay.append(
-                ft.SnackBar(
-                    ft.Text("Logo removida."),
-                    bgcolor="#22A559",
-                    open=True,
-                )
-            )
-
-            page.update()
+            avisar(page, "Logo removida.")
 
         # ----------------------------------------------------------
         # APARÊNCIA E CATEGORIAS (só valem ao clicar em "Salvar aparência")
@@ -657,12 +616,8 @@ def abrir(app):
             movimentos.clear()
             salvar_preferencias(prefs_edit)
             recarregar_aparencia()  # aplica o tema e remonta esta tela
-            page.overlay.append(ft.SnackBar(
-                ft.Text("Aparência e categorias salvas!" +
-                        (f" {movidos} aparelho(s) mudaram de categoria." if movidos else "")),
-                bgcolor="#22A559", open=True,
-            ))
-            page.update()
+            avisar(page, ("Aparência e categorias salvas!" +
+                        (f" {movidos} aparelho(s) mudaram de categoria." if movidos else "")))
 
         def restaurar_aparencia(e=None):
             prefs_edit.clear()

@@ -502,89 +502,66 @@ def abrir(app):
         )
 
         # --- Botões de ação ---
-        def salvar_click(e):
-            # O nome também é recuperado do dicionário atualizado pelo on_change.
-            nome_cliente = (
-                valores_nota.get("Nome do cliente")
-                or nome.value
-                or ""
-            ).strip()
-
+        def montar_dados_nota():
+            """Junta o que foi preenchido na nota. Devolve None (e avisa) se faltar o nome."""
+            # Os valores vêm do dicionário atualizado pelo on_change de cada campo;
+            # o .value fica como reserva.
+            nome_cliente = (valores_nota.get("Nome do cliente") or nome.value or "").strip()
             if not nome_cliente:
-                snack_erro = ft.SnackBar(
-                    ft.Text("Informe ao menos o nome do cliente."),
-                    bgcolor="#E5484D",
-                    open=True,
-                )
-                page.overlay.append(snack_erro)
-                page.update()
-                return
+                avisar(page, "Informe ao menos o nome do cliente.", erro=True)
+                return None
 
-            # Usa os valores capturados pelos eventos on_change.
-            # O fallback para .value mantém compatibilidade com versões
-            # do Flet em que o controle já esteja sincronizado.
             def valor_campo(controle):
-                return valores_nota.get(
-                    controle.label,
-                    controle.value or ""
-                ) or ""
+                return valores_nota.get(controle.label, controle.value or "") or ""
 
-            # Usa o estado que foi registrado pelo evento on_change.
-            # Não dependemos de checkbox.value neste momento.
-            defeitos_marcados = defeitos_finais()
-
-            # Regra da Nota de Entrada:
-            # Serviço Autorizado SEMPRE manda para Aguardando Peça.
-            # Orçamento manda para Em Orçamento somente quando autorizado não está marcado.
             dados_nota = {
-        "nome": maiusculo(nome_cliente),
-        "telefone": formatar_telefone(valor_campo(telefone)),
-        "endereco": maiusculo(valor_campo(endereco)),
-        "whatsapp": formatar_telefone(valor_campo(whatsapp)),
-        "marca": maiusculo(valor_campo(marca)),
-        "modelo": maiusculo(valor_campo(modelo)),
-        "senha": maiusculo(valor_campo(senha)),
-        "acessorios": maiusculo(valor_campo(acessorios)),
-        "defeitos": maiusculo(", ".join(defeitos_marcados)),
-        "servico": maiusculo(valor_campo(campo_servico)),
-        "autorizado": servico_autorizado_marcado,
-        "valor": valor_campo(campo_valor),  # mantém números
-        "orcamento": orcamento_marcado,
-        "relatorio": maiusculo(valor_campo(relatorio_tecnico)),
-        "observacoes": maiusculo(valor_campo(observacoes)),
-        "incluir_senha_pdf": incluir_senha_pdf_marcado,
-        "cliente_id": cliente_selecionado["id"],
-    }
-
-            # Regra DEFINITIVA da Nota de Entrada:
-            # se o checkbox Serviço Autorizado estiver marcado,
-            # o aparelho será gravado como Aguardando Peça.
+                "nome": maiusculo(nome_cliente),
+                "telefone": formatar_telefone(valor_campo(telefone)),
+                "endereco": maiusculo(valor_campo(endereco)),
+                "whatsapp": formatar_telefone(valor_campo(whatsapp)),
+                "marca": maiusculo(valor_campo(marca)),
+                "modelo": maiusculo(valor_campo(modelo)),
+                "senha": maiusculo(valor_campo(senha)),
+                "acessorios": maiusculo(valor_campo(acessorios)),
+                "defeitos": maiusculo(", ".join(defeitos_finais())),
+                "servico": maiusculo(valor_campo(campo_servico)),
+                "autorizado": servico_autorizado_marcado,
+                "valor": valor_campo(campo_valor),  # mantém números
+                "orcamento": orcamento_marcado,
+                "relatorio": maiusculo(valor_campo(relatorio_tecnico)),
+                "observacoes": maiusculo(valor_campo(observacoes)),
+                "incluir_senha_pdf": incluir_senha_pdf_marcado,
+                "cliente_id": cliente_selecionado["id"],
+            }
+            # Serviço Autorizado SEMPRE manda para Aguardando Peça; Orçamento manda
+            # para Em Orçamento; sem nenhum dos dois, Aguardando Autorização.
             if servico_autorizado_marcado:
                 dados_nota["status"] = "aguardando_peca"
-
             elif orcamento_marcado:
                 dados_nota["status"] = "em_orcamento"
-
             else:
                 dados_nota["status"] = "aguardando_autorizacao"
+            return dados_nota
 
-        
+        def concluir_nota(imprimir):
+            dados_nota = montar_dados_nota()
+            if dados_nota is None:
+                return
             salvar_nota(dados_nota)
-
-            snack = ft.SnackBar(
-                ft.Text("Nota de entrada salva com sucesso!"),
-                bgcolor="#22A559",
-                open=True,
-            )
-            page.overlay.append(snack)
-
-            # Limpa os campos antes de reconstruir a página.
-            limpar_click(None)
-
-            # Recarrega a lista diretamente do SQLite.
-            navegar("aparelhos")
-
+            if imprimir:
+                imprimir_nota_entrada(dados_nota, numero_os)
+                avisar(page, f"OS {int(numero_os):04d} salva e arquivo de impressão aberto.", atualizar=False)
+            else:
+                avisar(page, "Nota de entrada salva com sucesso!", atualizar=False)
+            limpar_click(None)       # limpa os campos antes de reconstruir a página
+            navegar("aparelhos")     # recarrega a lista direto do banco
             page.update()
+
+        def salvar_click(e):
+            concluir_nota(imprimir=False)
+
+        def salvar_e_imprimir_click(e):
+            concluir_nota(imprimir=True)
 
         def limpar_click(e):
             nonlocal servico_autorizado_marcado, orcamento_marcado, incluir_senha_pdf_marcado
@@ -631,70 +608,6 @@ def abrir(app):
 
             if e is not None:
                 page.update()
-
-        def salvar_e_imprimir_click(e):
-            # Primeiro salva exatamente os mesmos dados da Nota de Entrada.
-            nome_cliente = (
-                valores_nota.get("Nome do cliente")
-                or nome.value
-                or ""
-            ).strip()
-
-            if not nome_cliente:
-                snack_erro = ft.SnackBar(
-                    ft.Text("Informe ao menos o nome do cliente."),
-                    bgcolor="#E5484D",
-                    open=True,
-                )
-                page.overlay.append(snack_erro)
-                page.update()
-                return
-
-            def valor_campo(controle):
-                return valores_nota.get(
-                    controle.label, controle.value or ""
-                ) or ""
-
-            defeitos_marcados = defeitos_finais()
-
-            dados_nota = {
-        "nome": maiusculo(nome_cliente),
-        "telefone": formatar_telefone(valor_campo(telefone)),
-        "endereco": maiusculo(valor_campo(endereco)),
-        "whatsapp": formatar_telefone(valor_campo(whatsapp)),
-        "marca": maiusculo(valor_campo(marca)),
-        "modelo": maiusculo(valor_campo(modelo)),
-        "senha": maiusculo(valor_campo(senha)),
-        "acessorios": maiusculo(valor_campo(acessorios)),
-        "defeitos": maiusculo(", ".join(defeitos_marcados)),
-        "servico": maiusculo(valor_campo(campo_servico)),
-        "autorizado": servico_autorizado_marcado,
-        "valor": valor_campo(campo_valor),  # mantém números
-        "orcamento": orcamento_marcado,
-        "relatorio": maiusculo(valor_campo(relatorio_tecnico)),
-        "observacoes": maiusculo(valor_campo(observacoes)),
-        "incluir_senha_pdf": incluir_senha_pdf_marcado,
-        "cliente_id": cliente_selecionado["id"],
-    }
-            if servico_autorizado_marcado:
-                dados_nota["status"] = "aguardando_peca"
-            elif orcamento_marcado:
-                dados_nota["status"] = "em_orcamento"
-            else:
-                dados_nota["status"] = "aguardando_autorizacao"
-
-            salvar_nota(dados_nota)
-            imprimir_nota_entrada(dados_nota, numero_os)
-
-            snack = ft.SnackBar(
-                ft.Text(f"OS {int(numero_os):04d} salva e arquivo de impressão aberto."),
-                bgcolor="#22A559",
-                open=True,
-            )
-            page.overlay.append(snack)
-            limpar_click(None)
-            navegar("aparelhos")
-            page.update()
 
         botoes = ft.Row(
             [

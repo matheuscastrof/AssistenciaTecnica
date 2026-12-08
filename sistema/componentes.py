@@ -192,3 +192,14 @@ def sugestoes_de_modelo(page, campo_marca, campo_modelo, ao_escolher=None, max_v
     campo_modelo.on_change = modelo_mudou
     caixa.esconder = esconder
     return caixa
+
+
+COR_ERRO = "#E5484D"
+COR_OK = "#22A559"
+
+
+def avisar(page, texto, erro=False, cor=None, atualizar=True):
+    """Mostra o aviso na parte de baixo da tela (vermelho se erro, verde se deu certo)."""
+    page.overlay.append(ft.SnackBar(ft.Text(texto), bgcolor=cor or (COR_ERRO if erro else COR_OK), open=True))
+    if atualizar:
+        page.update()

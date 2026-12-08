@@ -59,8 +59,7 @@ def abrir(app):
             def salvar_form(e):
                 nome_peca = (nome_f.value or "").strip()
                 if not nome_peca:
-                    page.overlay.append(ft.SnackBar(ft.Text("Informe o nome da peça."), bgcolor="#E5484D", open=True))
-                    page.update()
+                    avisar(page, "Informe o nome da peça.", erro=True)
                     return
                 try:
                     qtd = int(qtd_f.value) if qtd_f.value else 0

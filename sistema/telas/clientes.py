@@ -66,11 +66,7 @@ def abrir(app):
             def salvar_form(e):
                 nome_cliente = (nome_f.value or "").strip()
                 if not nome_cliente:
-                    page.overlay.append(ft.SnackBar(
-                        ft.Text("Informe ao menos o nome do cliente."),
-                        bgcolor="#E5484D", open=True,
-                    ))
-                    page.update()
+                    avisar(page, "Informe ao menos o nome do cliente.", erro=True)
                     return
                 if editando:
                     atualizar_cliente(cliente["id"], nome_cliente, formatar_telefone(telefone_f.value),
