@@ -7,10 +7,21 @@ Sistema desktop (Python + Flet) para controle de ordens de serviço de uma assis
 ```
 AssistenciaTecnica/
 ├── sistema/                  # o programa em uso
-│   ├── main.py               # interface e regras (ponto de entrada)
-│   ├── assistencia_core.py   # funções de apoio (logo, caminhos etc.)
-│   ├── test_assistencia_core.py
+│   ├── main.py               # abre o programa: menu lateral, navegação e senha-mestra
+│   ├── banco.py              # tudo que lê e grava no banco (clientes, aparelhos, peças...)
+│   ├── pdfs.py               # PDF da OS (duas vias) e termo de garantia
+│   ├── componentes.py        # peças usadas em várias telas (telefone, links, sugestão de modelo)
+│   ├── telas/                # uma tela do menu por arquivo
+│   │   ├── inicio.py
+│   │   ├── nota_entrada.py
+│   │   ├── clientes.py
+│   │   ├── aparelhos.py      # quadro, lista, janela do aparelho, orçamento e WhatsApp
+│   │   ├── pecas.py
+│   │   ├── desempenho.py
+│   │   └── configuracoes.py
+│   ├── assistencia_core.py   # regras sem tela: status, senhas, busca, modelos, telefone
 │   ├── tema.py               # cores, tema claro/escuro e categorias
+│   ├── test_assistencia_core.py
 │   ├── requirements.txt
 │   ├── dados/                # lista de modelos de celular (vem com o programa)
 │   ├── ferramentas/          # script que atualiza a lista de modelos
@@ -40,3 +51,17 @@ python main.py
 cd sistema
 python -m pytest
 ```
+
+## Onde mexer
+
+| Quero mudar...                         | Arquivo                       |
+|----------------------------------------|-------------------------------|
+| Uma tela (botões, campos, layout)      | `telas/<nome da tela>.py`     |
+| Como os dados são salvos ou buscados   | `banco.py`                    |
+| O PDF da OS ou da garantia             | `pdfs.py`                     |
+| Cores e tema                           | `tema.py`                     |
+| O menu lateral                         | `main.py`                     |
+
+Cada tela tem uma função `abrir(app)`. O `app` traz o que todas as telas usam
+(`page`, `navegar`, `campo`, `cartao`...), criado em `main.py`.
+
