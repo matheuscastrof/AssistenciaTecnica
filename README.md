@@ -23,6 +23,7 @@ AssistenciaTecnica/
 │   │   └── configuracoes.py
 │   ├── assistencia_core.py   # regras sem tela: status, senhas, busca, modelos, telefone
 │   ├── tema.py               # cores, tema claro/escuro e categorias
+│   ├── versao.py             # número da versão (mostrado no menu)
 │   ├── testes/               # testes automáticos (regras e telas)
 │   ├── requirements.txt
 │   ├── dados/                # lista de modelos de celular (vem com o programa)
@@ -31,6 +32,7 @@ AssistenciaTecnica/
 │       ├── assistencia.db    # banco de dados (SQLite)
 │       ├── configuracoes/    # logo da loja
 │       └── impressoes/       # PDFs das OS e garantias
+├── MUDANCAS.md               # o que mudou em cada versão
 ├── backups/
 │   └── banco/                # cópia antiga do banco
 └── docs/

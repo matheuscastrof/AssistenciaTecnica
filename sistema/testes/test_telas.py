@@ -31,6 +31,11 @@ class TelasAbremTests(TesteDeTela):
             with self.subTest(tela=chave):
                 self.sim.navegar(chave)
 
+    def test_menu_mostra_a_versao(self):
+        from versao import VERSAO
+        textos = [t.value for t in self.sim.criados(ft.Text)]
+        self.assertIn(f"versão {VERSAO}", textos)
+
     def test_janelas_de_cadastro_abrem(self):
         for tela, botao in (("clientes", "Adicionar cliente"), ("pecas", "Adicionar peça")):
             with self.subTest(botao=botao):

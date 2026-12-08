@@ -24,6 +24,7 @@ from tema import (
 import types
 
 import banco
+from versao import DATA_VERSAO, VERSAO
 from banco import *
 from pdfs import *
 from componentes import *
@@ -32,8 +33,6 @@ from telas import (
     desempenho as tela_desempenho, inicio as tela_inicio, nota_entrada as tela_nota_entrada,
     aparelhos as tela_aparelhos, pecas as tela_pecas,
 )
-
-VERSAO_APP = "2.2 - SEGURANÇA"
 
 
 def main(page: ft.Page):
@@ -346,7 +345,8 @@ def main(page: ft.Page):
                         expand=True,
                     ),
                     ft.Container(
-                        content=ft.Text(f"versão {VERSAO_APP}", size=10, color=T["apagado"]),
+                        content=ft.Text(f"versão {VERSAO}", size=10, color=T["apagado"],
+                                        tooltip=f"Versão {VERSAO} de {DATA_VERSAO}. O que mudou: MUDANCAS.md"),
                         padding=ft.Padding.symmetric(vertical=10, horizontal=16),
                     ),
                 ],
