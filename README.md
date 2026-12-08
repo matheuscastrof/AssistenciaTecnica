@@ -23,7 +23,7 @@ AssistenciaTecnica/
 │   │   └── configuracoes.py
 │   ├── assistencia_core.py   # regras sem tela: status, senhas, busca, modelos, telefone
 │   ├── tema.py               # cores, tema claro/escuro e categorias
-│   ├── test_assistencia_core.py
+│   ├── testes/               # testes automáticos (regras e telas)
 │   ├── requirements.txt
 │   ├── dados/                # lista de modelos de celular (vem com o programa)
 │   ├── ferramentas/          # script que atualiza a lista de modelos
@@ -49,10 +49,21 @@ python main.py
 
 ## Testes
 
+Antes de cada mudança (e depois dela), rode de dentro da pasta `sistema`:
+
 ```powershell
 cd sistema
-python -m pytest
+python -m unittest discover -s testes -t .
 ```
+
+Deve terminar com `OK`. São dois tipos de teste:
+
+- `testes/test_regras.py` — regras sem tela: status, senhas, busca, modelos, telefone, pasta de dados.
+- `testes/test_telas.py` — abre o sistema sem janela e usa como um usuário: abre as telas,
+  preenche a Nota de Entrada, faz orçamento, manda pelo WhatsApp, entrega com garantia...
+
+Os testes usam um banco temporário: **os dados reais em `dados_loja/` nunca são usados**.
+Links e PDFs não são abertos de verdade. `testes/simulador.py` é quem faz essa simulação.
 
 ## Onde mexer
 

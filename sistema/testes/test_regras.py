@@ -117,7 +117,7 @@ class AssistenciaCoreTests(unittest.TestCase):
         self.assertFalse(aparelho_corresponde(7, campos, "iphone", ids))
 
     def test_buscar_modelos_por_marca_nome_e_codigo(self):
-        caminho = Path(__file__).parent / "dados" / "modelos_celulares.json"
+        caminho = Path(__file__).parent.parent / "dados" / "modelos_celulares.json"
         cat = carregar_catalogo_modelos(caminho, aprendidos=[("MOTOROLA", "MOTO G8 POWER (XT2041)")])
         r = buscar_modelos(cat, "xt2081")
         self.assertEqual((r[0]["marca"], r[0]["modelo"], r[0]["codigo"]), ("Motorola", "Moto E7 Plus", "XT2081"))
