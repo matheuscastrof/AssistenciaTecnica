@@ -38,8 +38,6 @@ AssistenciaTecnica/
 │       ├── configuracoes/    # logo da loja
 │       └── impressoes/       # PDFs das OS e garantias
 ├── MUDANCAS.md               # o que mudou em cada versão
-├── backups/
-│   └── banco/                # cópia antiga do banco
 └── docs/
     └── KANBAN.md             # acompanhamento de melhorias
 ```
